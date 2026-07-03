@@ -1,0 +1,56 @@
+nums=0
+choice=0
+def add():
+    nums = list(map(int, input("Enter numbers separated by space: ").split()))
+    total=0
+    for n in nums:
+        total+=n
+    print('Result:',total)
+def subtract():
+    nums = list(map(int, input("Enter numbers separated by space: ").split()))
+    if len(nums) == 0:
+        print("No numbers entered")
+        return
+    result = nums[0]
+    for n in nums[1:]:
+        result-=n
+    print('Result:',result)
+def multiply():
+    nums = list(map(int, input("Enter numbers separated by space: ").split()))
+    total=1
+    for n in nums:
+        total*=n
+    print('Result:',total)
+def divide():
+    nums = list(map(int, input("Enter numbers separated by space: ").split()))
+    if len(nums) == 0:
+        print("No numbers entered")
+        return
+
+    result = nums[0]
+
+    for n in nums[1:]:
+        if n == 0:
+            print("Division by zero is not allowed.")
+            return
+        result /= n
+
+    print('Result:',result)
+print("1. Add")
+print("2. Subtract")
+print("3. Multiply")
+print("4. Divide")
+try :
+    choice = int(input('Enter your choice:'))
+    if choice==1:
+        add()
+    elif choice==2:
+        subtract()
+    elif choice==3:
+        multiply()
+    elif choice==4:
+        divide()
+    else:
+        print('Invalid Choice')
+except Exception as e:
+    print('Error Occurred as ',e)
